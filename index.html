@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avijit Dalal — Graphic Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<!-- Change 3: Replaced Space Grotesk with Satoshi (modern geometric sans-serif) + kept Cormorant for display -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<!-- Phosphor Icons for outline flat icons (Change 8) -->
+<script src="https://unpkg.com/@phosphor-icons/web@2.0.3/src/index.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#07070d;
+  --bg2:#0d0d1a;
+  --bg3:#111124;
+  --purple:#7b2fff;
+  --purple2:#9d5cff;
+  --purple3:#c49dff;
+  --purple-glow:rgba(123,47,255,0.35);
+  --purple-dim:rgba(123,47,255,0.08);
+  --white:#f0eeff;
+  --gray:#7c7a99;
+  --gray2:#3d3b56;
+  --border:rgba(123,47,255,0.15);
+  --border2:rgba(255,255,255,0.06);
+  --display:'Cormorant Garamond',Georgia,serif;
+  --sans:'Outfit',sans-serif; /* Change 3: modern sans-serif */
+}
+html{scroll-behavior:smooth}
+/* Change 1: Normal cursor — removed cursor:none */
+body{font-family:var(--sans);background:var(--bg);color:var(--white);overflow-x:hidden;}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--purple);border-radius:2px}
+
+/* ─── NAV ─── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.25rem 3.5rem;
+  background:rgba(7,7,13,0.8);
+  backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{font-family:var(--display);font-size:1.5rem;font-weight:600;color:var(--white);letter-spacing:.02em;font-style:italic;}
+.nav-logo span{color:var(--purple2)}
+.nav-links{display:flex;gap:2rem;align-items:center}
+/* Change 4: Nav links styled as proper anchors */
+.nav-links a{font-size:.78rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);text-decoration:none;transition:color .2s;}
+.nav-links a:hover{color:var(--white)}
+.nav-cta{font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:.55rem 1.4rem;background:transparent;border:1px solid var(--purple);color:var(--purple2);border-radius:3px;text-decoration:none;transition:background .2s,box-shadow .2s,color .2s;}
+.nav-cta:hover{background:var(--purple-dim);box-shadow:0 0 20px var(--purple-glow);color:var(--white)}
+
+/* ─── HERO ─── */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:7rem 2rem 4rem;position:relative;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 20% 50%,rgba(123,47,255,.12) 0%,transparent 60%),radial-gradient(ellipse 50% 60% at 80% 30%,rgba(157,92,255,.08) 0%,transparent 55%),radial-gradient(ellipse 40% 40% at 60% 80%,rgba(123,47,255,.06) 0%,transparent 50%),var(--bg);z-index:0;}
+.hero-grid{position:absolute;inset:0;z-index:1;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse 90% 90% at 50% 50%,black 20%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse 90% 90% at 50% 50%,black 20%,transparent 80%);opacity:.4;}
+#hero-mouse-glow{position:absolute;inset:0;z-index:2;pointer-events:none;transition:background .08s linear;}
+.hero-content{position:relative;z-index:3;max-width:960px}
+
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;font-size:.7rem;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--purple3);border:1px solid rgba(123,47,255,.3);padding:.4rem 1rem;border-radius:100px;margin-bottom:2rem;background:rgba(123,47,255,.06);opacity:0;animation:fadeUp .7s ease .1s forwards;}
+.hero-badge::before{content:'';width:5px;height:5px;background:#22c55e;border-radius:50%;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.hero-eyebrow{font-size:.72rem;font-weight:500;letter-spacing:.25em;text-transform:uppercase;color:var(--gray);margin-bottom:1rem;opacity:0;animation:fadeUp .7s ease .2s forwards;}
+
+/* Change 2: Name on one line — reduced font size + nowrap */
+.hero h1{font-family:var(--display);font-size:clamp(3rem,8vw,7.5rem);font-weight:600;line-height:.95;letter-spacing:-.02em;margin-bottom:1.5rem;opacity:0;animation:fadeUp .8s ease .3s forwards;white-space:nowrap;}
+.hero h1 .name-first{color:var(--white)}
+.hero h1 .name-last{font-style:italic;background:linear-gradient(135deg,var(--purple2),var(--purple3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+
+.hero-desc{font-size:1.05rem;line-height:1.8;color:rgba(240,238,255,.5);max-width:520px;margin:0 auto 2.5rem;opacity:0;animation:fadeUp .7s ease .45s forwards;}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;opacity:0;animation:fadeUp .7s ease .55s forwards;}
+
+.btn-glow{display:inline-flex;align-items:center;gap:.6rem;background:var(--purple);color:#fff;font-size:.82rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:.85rem 2rem;border-radius:4px;text-decoration:none;border:none;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s;}
+.btn-glow::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.15),transparent);opacity:0;transition:opacity .2s;}
+.btn-glow:hover{transform:translateY(-2px);box-shadow:0 0 30px var(--purple-glow),0 0 60px rgba(123,47,255,.2)}
+.btn-glow:hover::before{opacity:1}
+.btn-outline{display:inline-flex;align-items:center;gap:.6rem;background:transparent;color:var(--white);font-size:.82rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:.85rem 2rem;border-radius:4px;text-decoration:none;border:1px solid var(--gray2);transition:border-color .2s,box-shadow .2s,transform .2s;}
+.btn-outline:hover{border-color:var(--purple);box-shadow:0 0 20px var(--purple-dim);transform:translateY(-2px)}
+
+.hero-stats{display:flex;gap:0;margin-top:4rem;border:1px solid var(--border);border-radius:8px;overflow:hidden;opacity:0;animation:fadeUp .7s ease .7s forwards;background:rgba(13,13,26,.6);backdrop-filter:blur(12px);}
+.hero-stat{padding:1.25rem 2.5rem;border-right:1px solid var(--border);text-align:center;}
+.hero-stat:last-child{border-right:none}
+.hero-stat-num{font-family:var(--display);font-size:2.2rem;font-weight:600;color:var(--white);line-height:1;font-style:italic;}
+.hero-stat-num span{color:var(--purple2)}
+.hero-stat-label{font-size:.65rem;color:var(--gray);letter-spacing:.12em;text-transform:uppercase;margin-top:.3rem}
+
+.scroll-ind{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;opacity:0;animation:fadeUp .7s ease 1.2s forwards;z-index:3;}
+.scroll-ind span{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gray)}
+.scroll-line{width:1px;height:40px;background:linear-gradient(var(--purple),transparent);animation:scrollPulse 2s ease infinite}
+@keyframes scrollPulse{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ─── MARQUEE ─── */
+.marquee-wrap{overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--bg2);padding:.9rem 0;}
+.marquee-track{display:flex;animation:marquee 22s linear infinite;white-space:nowrap}
+.marquee-item{font-size:.7rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--gray);padding:0 2rem;flex-shrink:0;}
+.marquee-item span{color:var(--purple2);margin-right:2rem}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ─── SECTIONS ─── */
+section{padding:7rem 3.5rem}
+.section-label{font-size:.68rem;font-weight:500;letter-spacing:.25em;text-transform:uppercase;color:var(--purple2);margin-bottom:1rem;display:flex;align-items:center;gap:.75rem}
+.section-label::before{content:'';width:24px;height:1px;background:var(--purple2)}
+.section-title{font-family:var(--display);font-size:clamp(2.2rem,5vw,4rem);font-weight:600;line-height:1.1;letter-spacing:-.01em;margin-bottom:1rem}
+.section-title em{font-style:italic;color:var(--purple3)}
+.section-desc{font-size:.95rem;color:var(--gray);line-height:1.8;max-width:480px}
+
+/* ─── ABOUT ─── */
+.about{background:var(--bg2);border-top:1px solid var(--border2)}
+/* Change 7: removed about-cards grid, just text now */
+.about-text p{font-size:1rem;line-height:1.9;color:rgba(240,238,255,.65);margin-bottom:1.2rem}
+.about-text p strong{color:var(--white);font-weight:600}
+
+/* ─── WORK ─── */
+/* Change 5: removed pitch deck prominence — generic design types only */
+.work{background:var(--bg)}
+.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border2);margin-top:3.5rem}
+.work-card{background:var(--bg);padding:2rem;position:relative;overflow:hidden;transition:background .3s;display:flex;flex-direction:column;gap:1rem;}
+.work-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(123,47,255,.08),transparent);opacity:0;transition:opacity .4s;}
+.work-card:hover{background:var(--bg2)}
+.work-card:hover::before{opacity:1}
+.work-thumb{width:100%;aspect-ratio:16/10;border-radius:6px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;transition:transform .4s;}
+.work-card:hover .work-thumb{transform:scale(1.02)}
+/* Change 8: outline icon inside thumb using phosphor */
+.work-thumb-icon{font-size:2.8rem;opacity:.35;color:#fff;}
+.wt-1{background:linear-gradient(135deg,#1a0533,#4a1080)}
+.wt-2{background:linear-gradient(135deg,#020818,#0c2a6b)}
+.wt-3{background:linear-gradient(135deg,#0f1f0a,#2d5a1a)}
+.wt-4{background:linear-gradient(135deg,#1a0a00,#5a2800)}
+.wt-5{background:linear-gradient(135deg,#1a0015,#6b0030)}
+.wt-6{background:linear-gradient(135deg,#040a1a,#0f2545)}
+.work-thumb-label{position:absolute;bottom:.75rem;left:.75rem;font-size:.65rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.4);background:rgba(0,0,0,.3);padding:.25rem .6rem;border-radius:3px;backdrop-filter:blur(8px);}
+.work-cat{font-size:.65rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--purple2)}
+.work-name{font-family:var(--display);font-size:1.3rem;font-weight:600;color:var(--white);line-height:1.2}
+.work-desc{font-size:.8rem;color:var(--gray);line-height:1.65}
+.work-arrow{display:inline-flex;align-items:center;gap:.4rem;font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--purple2);margin-top:auto;transition:gap .2s;}
+.work-card:hover .work-arrow{gap:.8rem}
+
+/* ─── TOOLS ─── */
+.tools{background:var(--bg2);border-top:1px solid var(--border2)}
+.tools-intro{display:grid;grid-template-columns:1fr 1fr;gap:5rem;margin-bottom:4rem;align-items:end}
+.tools-note{font-size:.9rem;color:var(--gray);line-height:1.8;margin-top:1rem}
+.tools-categories{display:flex;flex-direction:column;gap:2.5rem}
+.tool-category-label{font-size:.65rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--purple2);margin-bottom:1rem;display:flex;align-items:center;gap:.5rem;}
+.tool-category-label::after{content:'';flex:1;height:1px;background:var(--border)}
+.tools-row{display:flex;flex-wrap:wrap;gap:.6rem}
+/* Change 8: tool pills with phosphor icon */
+.tool-pill{display:flex;align-items:center;gap:.5rem;font-size:.78rem;font-weight:500;padding:.5rem 1rem;border-radius:3px;border:1px solid var(--border2);background:var(--bg);color:var(--gray);transition:border-color .2s,color .2s,background .2s,box-shadow .2s,transform .2s;}
+.tool-pill:hover{border-color:var(--purple);color:var(--white);background:var(--purple-dim);box-shadow:0 0 16px rgba(123,47,255,.15);transform:translateY(-2px)}
+.tool-pill i{font-size:1rem;opacity:.7}
+.tool-pill:hover i{opacity:1}
+.tool-pill.ai-tool{border-color:rgba(123,47,255,.25);color:var(--purple3)}
+.tool-pill.ai-tool:hover{border-color:var(--purple2);color:var(--white);box-shadow:0 0 20px rgba(123,47,255,.25)}
+
+/* ─── EXPERIENCE ─── */
+.experience{background:var(--bg);border-top:1px solid var(--border2)}
+.exp-grid{display:grid;grid-template-columns:1fr 2fr;gap:5rem;margin-top:3.5rem}
+.exp-sticky{position:sticky;top:8rem;align-self:start}
+.exp-list{display:flex;flex-direction:column;gap:0}
+.exp-item{padding:2rem 0;border-bottom:1px solid var(--border2);display:grid;grid-template-columns:140px 1fr;gap:2rem;position:relative;}
+.exp-item::before{content:'';position:absolute;left:-3.5rem;top:0;bottom:0;width:2px;background:linear-gradient(var(--purple),transparent);opacity:0;transition:opacity .3s;}
+.exp-item:hover::before{opacity:1}
+.exp-period{font-size:.7rem;color:var(--gray);letter-spacing:.05em;padding-top:4px;line-height:1.6}
+.exp-co{font-family:var(--display);font-size:1.15rem;font-weight:600;color:var(--white);margin-bottom:.2rem}
+.exp-role{font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--purple2);margin-bottom:.6rem}
+.exp-desc{font-size:.82rem;color:var(--gray);line-height:1.7}
+
+/* ─── CERTIFICATIONS ─── */
+.certs{background:var(--bg2);border-top:1px solid var(--border2)}
+.certs-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border2);margin-top:3.5rem}
+.cert-card{background:var(--bg2);padding:2rem;display:flex;align-items:flex-start;gap:1.25rem;transition:background .3s;}
+.cert-card:hover{background:var(--bg3)}
+/* Change 8: cert icon uses phosphor outline */
+.cert-icon{width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid var(--border);background:var(--bg);color:var(--purple2);font-size:1.3rem;}
+.cert-name{font-size:.9rem;font-weight:600;color:var(--white);margin-bottom:.2rem;line-height:1.3}
+.cert-issuer{font-size:.75rem;color:var(--gray);margin-bottom:.4rem}
+.cert-tag{display:inline-block;font-size:.62rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--purple2);border:1px solid rgba(123,47,255,.3);padding:.2rem .6rem;border-radius:2px;background:var(--purple-dim);}
+
+/* ─── CTA ─── */
+.cta-section{background:var(--bg);border-top:1px solid var(--border2);padding:8rem 3.5rem;text-align:center;position:relative;overflow:hidden;}
+.cta-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 50% 100%,rgba(123,47,255,.15) 0%,transparent 60%);pointer-events:none;}
+.cta-glow-ring{position:absolute;width:400px;height:400px;border:1px solid rgba(123,47,255,.1);border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;animation:ctaPulse 4s ease infinite;}
+.cta-glow-ring2{position:absolute;width:650px;height:650px;border:1px solid rgba(123,47,255,.05);border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;animation:ctaPulse 4s ease 1s infinite;}
+@keyframes ctaPulse{0%,100%{opacity:.4;transform:translate(-50%,-50%) scale(1)}50%{opacity:.9;transform:translate(-50%,-50%) scale(1.04)}}
+.cta-content{position:relative;z-index:2;max-width:640px;margin:0 auto}
+.cta-title{font-family:var(--display);font-size:clamp(2.5rem,6vw,5rem);font-weight:600;line-height:1.1;letter-spacing:-.02em;margin-bottom:1.25rem;}
+.cta-title em{font-style:italic;color:var(--purple3)}
+.cta-desc{font-size:.95rem;color:var(--gray);line-height:1.8;margin-bottom:2.5rem;max-width:440px;margin-left:auto;margin-right:auto}
+#cta-btn{display:inline-flex;align-items:center;gap:.75rem;background:var(--purple);color:#fff;font-size:.85rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:1.1rem 2.5rem;border-radius:4px;text-decoration:none;position:relative;overflow:hidden;transition:transform .2s,box-shadow .3s;}
+#cta-btn:hover{transform:translateY(-3px);box-shadow:0 0 40px var(--purple-glow),0 0 80px rgba(123,47,255,.15)}
+#cta-btn::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.2),transparent 60%);opacity:0;transition:opacity .3s;}
+#cta-btn:hover::after{opacity:1}
+.cta-links{display:flex;gap:2rem;justify-content:center;margin-top:2.5rem;flex-wrap:wrap}
+.cta-link{font-size:.78rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--gray);text-decoration:none;display:flex;align-items:center;gap:.4rem;transition:color .2s;border-bottom:1px solid transparent;padding-bottom:2px;}
+.cta-link:hover{color:var(--purple2);border-bottom-color:var(--purple2)}
+
+/* ─── FOOTER ─── */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:2rem 3.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+.footer-logo{font-family:var(--display);font-size:1.2rem;font-weight:600;font-style:italic;color:var(--white)}
+.footer-logo span{color:var(--purple2)}
+footer p{font-size:.72rem;color:var(--gray)}
+.footer-links{display:flex;gap:1.5rem}
+.footer-links a{font-size:.72rem;color:var(--gray);text-decoration:none;letter-spacing:.06em;text-transform:uppercase;transition:color .2s}
+.footer-links a:hover{color:var(--purple2)}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .75s ease,transform .75s ease}
+.reveal.visible{opacity:1;transform:none}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:1024px){
+  nav{padding:1.25rem 2rem}
+  section{padding:5rem 2rem}
+  .work-grid{grid-template-columns:repeat(2,1fr)}
+  .tools-intro{grid-template-columns:1fr;gap:2rem}
+  .exp-grid{grid-template-columns:1fr;gap:3rem}
+  .exp-sticky{position:static}
+  .certs-grid{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  nav{padding:1rem 1.25rem}
+  .nav-links{display:none}
+  /* Change 2: on mobile allow wrap */
+  .hero h1{white-space:normal;font-size:clamp(2.8rem,12vw,5rem)}
+  section{padding:4rem 1.25rem}
+  .hero-stats{flex-direction:column}
+  .hero-stat{border-right:none;border-bottom:1px solid var(--border)}
+  .work-grid{grid-template-columns:1fr}
+  .exp-item{grid-template-columns:1fr;gap:.75rem}
+  .cta-section{padding:5rem 1.25rem}
+  footer{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV — Change 4: all links point to correct section IDs -->
+<nav>
+  <div class="nav-logo">A<span>.</span>Dalal</div>
+  <div class="nav-links">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#tools">Tools</a>
+    <a href="#experience">Experience</a>
+    <a href="#certifications">Certifications</a>
+  </div>
+  <a href="#contact" class="nav-cta">Let's Talk</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div id="hero-mouse-glow"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span></span>Open to Freelance & Full-time</div>
+    <p class="hero-eyebrow">Graphic Designer & AI Creative · Kolkata, India</p>
+    <!-- Change 2: name on one line -->
+    <h1><span class="name-first">Avijit </span><span class="name-last">Dalal</span></h1>
+    <p class="hero-desc">I turn ideas into visuals that work — branding, campaigns, UI/UX, and AI-assisted design. 6+ years of making things look exceptional.</p>
+    <div class="hero-btns">
+      <a href="#work" class="btn-glow">View My Work →</a>
+      <a href="#contact" class="btn-outline">Get In Touch</a>
+    </div>
+    <!-- Change 6: 200+ Lead Magnets not Pitch Decks -->
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num"><span>200</span>+</div>
+        <div class="hero-stat-label">Lead Magnets</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num"><span>6</span>+</div>
+        <div class="hero-stat-label">Years Exp</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num"><span>20</span>+</div>
+        <div class="hero-stat-label">Brand Identities</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num"><span>98</span>%</div>
+        <div class="hero-stat-label">Satisfaction</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-ind"><span>Scroll</span><div class="scroll-line"></div></div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item"><span>✦</span>Brand Identity</span>
+    <span class="marquee-item"><span>✦</span>UI / UX Design</span>
+    <span class="marquee-item"><span>✦</span>Social Media Design</span>
+    <span class="marquee-item"><span>✦</span>Packaging Design</span>
+    <span class="marquee-item"><span>✦</span>AI-Powered Creative</span>
+    <span class="marquee-item"><span>✦</span>YouTube Thumbnails</span>
+    <span class="marquee-item"><span>✦</span>Visual Storytelling</span>
+    <span class="marquee-item"><span>✦</span>Brand Identity</span>
+    <span class="marquee-item"><span>✦</span>UI / UX Design</span>
+    <span class="marquee-item"><span>✦</span>Social Media Design</span>
+    <span class="marquee-item"><span>✦</span>Packaging Design</span>
+    <span class="marquee-item"><span>✦</span>AI-Powered Creative</span>
+    <span class="marquee-item"><span>✦</span>YouTube Thumbnails</span>
+    <span class="marquee-item"><span>✦</span>Visual Storytelling</span>
+  </div>
+</div>
+
+<!-- WORK — Change 5: no pitch deck focus, balanced design types -->
+<section class="work" id="work">
+  <div class="reveal">
+    <div class="section-label">Selected Work</div>
+    <h2 class="section-title">Design that <em>speaks</em></h2>
+  </div>
+  <div class="work-grid">
+    <div class="work-card reveal reveal-delay-1">
+      <div class="work-thumb wt-1">
+        <!-- Change 8: phosphor outline icon -->
+        <i class="ph-light ph-paint-brush work-thumb-icon"></i>
+        <div class="work-thumb-label">Brand Identity</div>
+      </div>
+      <div class="work-cat">Branding</div>
+      <div class="work-name">Brand Identity Systems</div>
+      <div class="work-desc">End-to-end brand identities — logo, colour palette, typography system, guidelines, and ready-to-use marketing templates.</div>
+      <div class="work-arrow">View Project →</div>
+    </div>
+    <div class="work-card reveal reveal-delay-2">
+      <div class="work-thumb wt-2">
+        <i class="ph-light ph-device-mobile work-thumb-icon"></i>
+        <div class="work-thumb-label">UI / UX</div>
+      </div>
+      <div class="work-cat">UI / UX Design</div>
+      <div class="work-name">Interface & Product Design</div>
+      <div class="work-desc">Figma-based UI design, wireframes, and interactive prototypes — clean interfaces that balance beauty with usability.</div>
+      <div class="work-arrow">View Project →</div>
+    </div>
+    <div class="work-card reveal reveal-delay-3">
+      <div class="work-thumb wt-3">
+        <i class="ph-light ph-package work-thumb-icon"></i>
+        <div class="work-thumb-label">Packaging</div>
+      </div>
+      <div class="work-cat">Packaging & Print</div>
+      <div class="work-name">Product Packaging Design</div>
+      <div class="work-desc">Print-ready packaging with dieline setup, retail-grade typography, and visual identity for physical product brands.</div>
+      <div class="work-arrow">View Project →</div>
+    </div>
+    <div class="work-card reveal reveal-delay-1">
+      <div class="work-thumb wt-4">
+        <i class="ph-light ph-instagram-logo work-thumb-icon"></i>
+        <div class="work-thumb-label">Social Media</div>
+      </div>
+      <div class="work-cat">Social Media Design</div>
+      <div class="work-name">Social Media Campaigns</div>
+      <div class="work-desc">High-volume social media creatives for Instagram, Facebook, and YouTube — consistent, on-brand, and scroll-stopping.</div>
+      <div class="work-arrow">View Project →</div>
+    </div>
+    <div class="work-card reveal reveal-delay-2">
+      <div class="work-thumb wt-5">
+        <i class="ph-light ph-presentation-chart work-thumb-icon"></i>
+        <div class="work-thumb-label">Presentations</div>
+      </div>
+      <div class="work-cat">Presentation Design</div>
+      <div class="work-name">Visual Presentations</div>
+      <div class="work-desc">Story-driven visual presentations with custom infographics, data visualisation, and brand-consistent layouts.</div>
+      <div class="work-arrow">View Project →</div>
+    </div>
+    <div class="work-card reveal reveal-delay-3">
+      <div class="work-thumb wt-6">
+        <i class="ph-light ph-youtube-logo work-thumb-icon"></i>
+        <div class="work-thumb-label">Thumbnails</div>
+      </div>
+      <div class="work-cat">YouTube Thumbnails</div>
+      <div class="work-name">High-CTR Thumbnail Design</div>
+      <div class="work-desc">Bold, expressive thumbnails built for clicks — with series branding, consistent typography, and algorithm-aware design.</div>
+      <div class="work-arrow">View Project →</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT — Change 7: removed 4 cards, text only -->
+<section class="about" id="about">
+  <div class="reveal">
+    <div class="section-label">About Me</div>
+    <h2 class="section-title">Design that <em>thinks</em></h2>
+  </div>
+  <div style="max-width:680px;margin-top:2.5rem" class="about-text reveal">
+    <p>I'm <strong>Avijit Dalal</strong>, a graphic designer based in Kolkata with <strong>6+ years</strong> of experience across branding, social media, packaging, and UI/UX design. I've delivered work for broadcast media brands and built visual identities for startups from scratch.</p>
+    <p>What sets me apart: I integrate <strong>AI tools like MidJourney, Adobe Firefly, and Stable Diffusion</strong> into my workflow — cutting concept time by 50% while keeping quality uncompromised. I move faster, iterate more, and deliver better.</p>
+    <p>I'm currently pursuing the <strong>Google UX Design Certificate</strong> on Coursera — combining strong visual craft with sharper product thinking.</p>
+  </div>
+</section>
+
+<!-- TOOLS — Changes 8 & 9 -->
+<section class="tools" id="tools">
+  <div class="tools-intro">
+    <div class="reveal">
+      <div class="section-label">Tools & Software</div>
+      <h2 class="section-title">My <em>arsenal</em></h2>
+      <p class="tools-note">Every tool I use professionally — from industry-standard design software to the latest AI creative platforms.</p>
+    </div>
+    <div class="reveal" style="display:flex;align-items:center;justify-content:flex-end">
+      <div style="text-align:right">
+        <div style="font-family:var(--display);font-size:4rem;font-weight:600;color:var(--purple2);font-style:italic;line-height:1">15+</div>
+        <div style="font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gray)">Tools Mastered</div>
+      </div>
+    </div>
+  </div>
+  <div class="tools-categories reveal">
+    <!-- Change 9: updated design software list -->
+    <div>
+      <div class="tool-category-label">Design Software</div>
+      <div class="tools-row">
+        <div class="tool-pill"><i class="ph-light ph-image"></i> Adobe Photoshop</div>
+        <div class="tool-pill"><i class="ph-light ph-pen-nib"></i> Adobe Illustrator</div>
+        <div class="tool-pill"><i class="ph-light ph-newspaper"></i> Adobe InDesign</div>
+        <div class="tool-pill"><i class="ph-light ph-sun"></i> Adobe Lightroom</div>
+        <div class="tool-pill"><i class="ph-light ph-vector-two"></i> Adobe XD</div>
+        <div class="tool-pill"><i class="ph-light ph-figma-logo"></i> Figma</div>
+        <div class="tool-pill"><i class="ph-light ph-squares-four"></i> Canva Pro</div>
+        <div class="tool-pill"><i class="ph-light ph-browser"></i> Framer</div>
+      </div>
+    </div>
+    <!-- Change 9: updated AI tools list -->
+    <div style="margin-top:2rem">
+      <div class="tool-category-label">AI Creative Tools</div>
+      <div class="tools-row">
+        <div class="tool-pill ai-tool"><i class="ph-light ph-sparkle"></i> Midjourney</div>
+        <div class="tool-pill ai-tool"><i class="ph-light ph-fire"></i> Adobe Firefly</div>
+        <div class="tool-pill ai-tool"><i class="ph-light ph-wave-sine"></i> Stable Diffusion</div>
+        <div class="tool-pill ai-tool"><i class="ph-light ph-circles-three"></i> Ideogram</div>
+        <div class="tool-pill ai-tool"><i class="ph-light ph-lightning"></i> LeonardoAI</div>
+        <div class="tool-pill ai-tool"><i class="ph-light ph-robot"></i> Claude</div>
+        <div class="tool-pill ai-tool"><i class="ph-light ph-magic-wand"></i> Stitch</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="exp-grid">
+    <div class="exp-sticky reveal">
+      <div class="section-label">Experience</div>
+      <h2 class="section-title">6 years,<br><em>5 companies</em></h2>
+      <p class="section-desc" style="margin-top:1rem">From photo labs to media giants — a career built on craft, consistency, and creative output at scale.</p>
+    </div>
+    <div class="exp-list">
+      <div class="exp-item reveal">
+        <div class="exp-period">Mar 2024<br>Present</div>
+        <div>
+          <div class="exp-co">Bedazzled Media Pvt. Ltd.</div>
+          <div class="exp-role">Graphic Designer</div>
+          <div class="exp-desc">Designed 200+ client lead magnets, brochures, and brand collateral. Created 20+ brand logos. Integrated AI tools into the pipeline cutting concept time by 50%.</div>
+        </div>
+      </div>
+      <div class="exp-item reveal">
+        <div class="exp-period">Oct 2023<br>Mar 2024</div>
+        <div>
+          <div class="exp-co">Acropolis Entertainment Pvt. Ltd.</div>
+          <div class="exp-role">Graphic Designer</div>
+          <div class="exp-desc">Led digital creative strategy for Star Jalsha on Facebook — producing all creatives for new show launches and movie premieres at broadcast scale.</div>
+        </div>
+      </div>
+      <div class="exp-item reveal">
+        <div class="exp-period">Nov 2021<br>Sep 2023</div>
+        <div>
+          <div class="exp-co">SA Technology</div>
+          <div class="exp-role">Graphic Designer</div>
+          <div class="exp-desc">Produced 8–10 social media creatives daily across multiple client accounts — maintaining brand consistency at high volume for two years.</div>
+        </div>
+      </div>
+      <div class="exp-item reveal">
+        <div class="exp-period">Apr 2020<br>Oct 2021</div>
+        <div>
+          <div class="exp-co">Netflairs Technology Pvt. Ltd.</div>
+          <div class="exp-role">UI & Graphic Designer</div>
+          <div class="exp-desc">Designed UI assets for Slazzer.com improving visual consistency across web and desktop. Tested app and plugin stability with dev team.</div>
+        </div>
+      </div>
+      <div class="exp-item reveal">
+        <div class="exp-period">Mar 2019<br>Mar 2020</div>
+        <div>
+          <div class="exp-co">D.N. Mitra Lab Pvt. Ltd.</div>
+          <div class="exp-role">Photo Retoucher & Layout Designer</div>
+          <div class="exp-desc">Delivered 1000+ print-ready album layouts with 98% client satisfaction rate. High-volume photo retouching for print and digital use.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="certs" id="certifications">
+  <div class="reveal">
+    <div class="section-label">Certifications</div>
+    <h2 class="section-title">Always <em>learning</em></h2>
+  </div>
+  <div class="certs-grid">
+    <div class="cert-card reveal">
+      <!-- Change 8: phosphor outline icons -->
+      <div class="cert-icon"><i class="ph-light ph-graduation-cap"></i></div>
+      <div>
+        <div class="cert-name">Google UX Design Professional Certificate</div>
+        <div class="cert-issuer">Coursera · 2024</div>
+        <span class="cert-tag">In Progress</span>
+      </div>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-icon"><i class="ph-light ph-paint-bucket"></i></div>
+      <div>
+        <div class="cert-name">Adobe Photoshop & Illustrator</div>
+        <div class="cert-issuer">6+ Years Professional Mastery</div>
+        <span class="cert-tag">Expert</span>
+      </div>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-icon"><i class="ph-light ph-figma-logo"></i></div>
+      <div>
+        <div class="cert-name">Figma UI/UX Design</div>
+        <div class="cert-issuer">Professional Use Since 2020</div>
+        <span class="cert-tag">Advanced</span>
+      </div>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-icon"><i class="ph-light ph-robot"></i></div>
+      <div>
+        <div class="cert-name">AI-Powered Design Workflow</div>
+        <div class="cert-issuer">Midjourney · Firefly · Stable Diffusion · Ideogram</div>
+        <span class="cert-tag">Active Practice</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="cta-bg"></div>
+  <div class="cta-glow-ring"></div>
+  <div class="cta-glow-ring2"></div>
+  <div class="cta-content reveal">
+    <div class="section-label" style="justify-content:center">Get In Touch</div>
+    <h2 class="cta-title">Let's build something <em>together</em></h2>
+    <p class="cta-desc">Open to freelance projects and full-time opportunities. Based in Kolkata — working with clients across India and beyond.</p>
+    <a href="mailto:avijitdalal@email.com" class="btn-glow" id="cta-btn">Send a Message →</a>
+    <div class="cta-links">
+      <a href="#" class="cta-link">↗ LinkedIn</a>
+      <a href="#" class="cta-link">↗ Behance</a>
+      <a href="#" class="cta-link">↗ Instagram</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">A<span>.</span>Dalal</div>
+  <p>© 2026 Avijit Dalal · Kolkata, India</p>
+  <div class="footer-links">
+    <a href="#">LinkedIn</a>
+    <a href="#">Behance</a>
+    <a href="#">Instagram</a>
+    <a href="mailto:avijitdalal@email.com">Email</a>
+  </div>
+</footer>
+
+<script>
+// ─── HERO MOUSE GLOW ───
+const hero=document.getElementById('hero');
+const heroGlow=document.getElementById('hero-mouse-glow');
+hero.addEventListener('mousemove',e=>{
+  const r=hero.getBoundingClientRect();
+  const x=e.clientX-r.left,y=e.clientY-r.top;
+  heroGlow.style.background=`radial-gradient(700px circle at ${x}px ${y}px,rgba(123,47,255,.13) 0%,rgba(123,47,255,.05) 30%,transparent 65%)`;
+});
+hero.addEventListener('mouseleave',()=>heroGlow.style.background='none');
+
+// ─── CTA BUTTON GLOW ───
+const ctaBtn=document.getElementById('cta-btn');
+if(ctaBtn){
+  ctaBtn.addEventListener('mousemove',e=>{
+    const r=ctaBtn.getBoundingClientRect();
+    ctaBtn.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+    ctaBtn.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
+  });
+}
+
+// ─── SCROLL REVEAL ───
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting) setTimeout(()=>e.target.classList.add('visible'),i*60);
+  });
+},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// ─── NAV ACTIVE STATE ───
+const sections=document.querySelectorAll('section[id]');
+const navLinks=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{
+  let current='';
+  sections.forEach(s=>{if(window.scrollY>=s.offsetTop-200)current=s.id});
+  navLinks.forEach(a=>{
+    a.style.color=a.getAttribute('href')==='#'+current?'var(--white)':'';
+  });
+},{passive:true});
+</script>
+</body>
+</html>
